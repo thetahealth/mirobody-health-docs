@@ -1,0 +1,66 @@
+---
+title: "医学编码简明介绍"
+sidebarTitle: "医学编码"
+description: "同一项检查为什么有许多种叫法，以及把它们连起来的通用编码：LOINC、UCUM、ICPC-3 各管什么、由谁维护，Mirobody 又怎样使用它们。"
+keywords: ["LOINC", "UCUM", "ICPC-3", "检验项目编码", "化验单对比", "单位换算", "医疗数据标准"]
+---
+
+import { OssLink } from "/snippets/oss-facts.jsx";
+
+2019 年的体检报告写着 *Hemoglobin 13.5 g/dL*，2024 年另一家医院的报告写着 *血红蛋白 135 g/L*。放在一起，看上去像两项不同的检查，数值还差了十倍；其实是同一项检查、同一个数值。
+
+医学界几十年前就为这个问题建立了通用编码，只是大多数人从没接触过。医院和检验机构用它们交换结果；Mirobody 用它们把散落各处的报告连成一份可以跨时间比较的记录。本页介绍 Mirobody 依赖的三套标准。
+
+## 三套标准一览 {#at-a-glance}
+
+| 标准 | 给什么编码 | 例子 | 维护方 |
+| --- | --- | --- | --- |
+| [LOINC](https://loinc.org/) | 每一项化验和临床测量 | `718-7` 就是血液中的血红蛋白，不管报告怎么写 | [Regenstrief Institute](https://www.regenstrief.org/)，免费使用 |
+| [UCUM](https://ucum.org/) | 计量单位，以及单位之间的换算 | `g/dL` 和 `g/L` 正好差十倍 | Regenstrief Institute 与 UCUM Organization |
+| [ICPC-3](https://icpc-3.info/) | 日常就医中的症状、主诉和诊断 | `NS01` 是头痛，`KD73` 是高血压 | WONCA（世界家庭医生组织） |
+
+这三套都不是我们自己发明的。Mirobody 按发布方的原样附带它们，许可证一并收录在 <OssLink path="LICENSE-3RD-PARTY" />。
+
+## LOINC：一项检查一个编码 {#loinc}
+
+LOINC 编码按「测的是什么、在什么样本里、以什么方式报告」来命名一项测量，而不是按某家化验室的写法。`Hemoglobin`、`HGB`、`Hb`、`血红蛋白`、`ヘモグロビン` 是同一项检查的五种写法，都解析为 `718-7`，即 *Hemoglobin [Mass/volume] in Blood*。
+
+量的种类也是编码的一部分。以 `mg/dL` 报告的总胆固醇是 `2093-3`，属于质量浓度；以 `mmol/L` 报告则是 `14647-2`，属于摩尔浓度。Mirobody 让报告上的单位决定用哪一个，再把两者归进同一个序列，图表仍然画成一条线。
+
+Mirobody 随包附带 LOINC 2.83，离线查找名称：覆盖 LOINC 自带的 21 种语言，以及项目经审核一行行补充的写法。[标准化](/zh/concepts/indicators)一页用一条读数走完每一步。
+
+## UCUM：单位只有一种写法 {#ucum}
+
+`mg/dL`、`mg/dl`、`MG/DL` 是同一个单位，`10^9/L` 和 `10*9/L` 也是。UCUM 给每个单位规定唯一的写法，并定义单位之间的换算，所以换算是算术，不靠判断：`13.5 g/dL` 就是 `135 g/L`。
+
+有些单位不能只靠算术换算。`mg/dL` 和 `mmol/L` 之间要用到分子量，所以 Mirobody 只在知道分子量时才换算，否则保留读数原来的单位，不去猜。手表、戒指等设备的读数，通过[设备对照表](/zh/concepts/device-crosswalk)把每项测量统一到一个单位。
+
+## ICPC-3：给身体感受编码 {#icpc-3}
+
+健康记录里不全是数字。ICPC-3（国际初级医疗分类第三版）为人们去看医生的原因编码：症状、主诉、诊断。日记里写「昨晚开始头疼」，会记下 `NS01`（头痛）；「高血压」解析为 `KD73`。主诉和诊断分别在两个索引里查找，症状不会被误记成诊断，「没发烧」也不会被记成发烧。
+
+ICPC-3 的许可允许原样分享术语，但不允许翻译，所以编码后的主诉在任何语言下都显示 WONCA 的英文名称。Mirobody 能读懂英文、中文、日文和俄文写法，并映射到这些编码。
+
+## 通用编码的用处 {#what-they-give-you}
+
+- **不同医院的报告能对齐。** 一项检查一个编码，不管各家医院怎么写、用哪种语言，都落在同一条趋势上。
+- **换了单位不会变成「突变」。** 数值按标准自身的换算系数换算，从不靠模型猜。
+- **agent 按编码提问，而不是按写法。** 「HbA1c」和「糖化血红蛋白」都解析为 `4548-4`，是同一个问题、同一个答案。
+- **你的记录在别处也读得懂。** 使用这些编码的医院和科研系统能读懂同样的数据行；基因型可以导出为 [HL7 FHIR](https://hl7.org/fhir/)。
+
+## 没有编码的名称 {#names-without-a-code}
+
+词表无法确定的名称保持未解析，并在旁边记下原因。`血脂` 指的是一组检查，不是一项，所以不给编码，也不拿最接近的结果凑数。读数按报告原样保存，随时可以查回。
+
+如果解析器漏掉了一个真实的检查名称，运行 `mirobody resolve "<名称>"`，然后[提交这个术语](https://github.com/thetahealth/mirobody/issues/new?template=wrong-term.yml)：词表就是这样扩展到新语言的。
+
+## 下一步 {#next-steps}
+
+<CardGroup cols={2}>
+  <Card title="一步步看标准化" icon="list-check" href="/zh/concepts/indicators">
+    一条打印出来的读数，如何变成带编码、可比较的数据行，或带着原因保持未编码。
+  </Card>
+  <Card title="一条命令试试" icon="terminal" href="/zh/quickstart">
+    在终端里解析任何语言的名称，不需要模型或 API Key。
+  </Card>
+</CardGroup>
