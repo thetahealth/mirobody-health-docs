@@ -1,7 +1,7 @@
 ---
 title: "Mirobody"
 sidebarTitle: "概要"
-description: "あなたのからだを、データに映す。ひとつの標準で、あらゆる情報源をまとめ、あなたの全体像を映し出す。検査報告・ウェアラブル・遺伝子ファイルを1つの記録にまとめ、モデルキー1つか、ローカルモデルでセルフホストできます。"
+description: "あなたのからだを、データに映す。ひとつの標準で、あらゆる情報源をまとめ、あなたの全体像を映し出す。検査報告・ウェアラブル・遺伝子ファイルを1つの記録にまとめ、Docker とモデルの API キー1つ、またはローカルモデルでセルフホストできます。"
 keywords: ["健康データ", "LOINC", "UCUM", "セルフホスト", "ローカルモデル", "llama.cpp", "オープンソース"]
 ---
 
@@ -10,7 +10,7 @@ import NameOrigin from "/snippets/ja/name-origin.mdx";
 <div className="mb-hero not-prose mt-2 mb-10">
   <p className="text-sm font-semibold tracking-wide text-primary dark:text-primary-light">オープンソース · セルフホスト · Apache 2.0</p>
   <p className="mb-headline mt-3 text-gray-900 dark:text-white">あなたのからだを、データに映す。</p>
-  <p className="mt-4 text-lg text-gray-600 dark:text-gray-400">ひとつの標準で、あらゆる情報源をまとめ、あなたの全体像を映し出す。健康の行方を理解するための、長く続く記録です。オープンソース版は Docker で動かし、クラウドのモデルも、自分のマシン上のモデルも選べます。</p>
+  <p className="mt-4 text-lg text-gray-600 dark:text-gray-400">ひとつの標準で、あらゆる情報源をまとめ、あなたの全体像を映し出す。健康の行方を理解するための、長く続く記録です。オープンソース版は Docker とモデルの API キー1つで動き、すべてのモデルを自分のマシンに置くこともできます。</p>
   <div className="mt-6 flex flex-wrap gap-3">
     <a className="mb-button mb-button-primary" href="/ja/self-host">Docker で始める →</a>
     <a className="mb-button mb-button-secondary" href="https://github.com/thetahealth/mirobody">GitHub</a>
@@ -23,7 +23,7 @@ import NameOrigin from "/snippets/ja/name-origin.mdx";
 
 ## Mirobody とは
 
-Mirobody は、検査報告、デバイスのデータ、写真、遺伝子ファイルを1つの記録にまとめ、認識した名称と単位を[共通の言語](/ja/concepts/indicators)に変換して、記録を時間をまたいで比較できるようにします。質問すると、元の出典を示したうえで答えます。十分なデータを、十分長く標準化すれば、ひとつのからだについての完全で連続した記録、あなたの Mirobody が得られます。オープンソース版は、この一連の処理を自分のインフラ上で、[Apache 2.0 ライセンス](https://github.com/thetahealth/mirobody)のもとで行います。開発元は Theta Health で、Theta を支える健康データエンジンでもあります。
+Mirobody は、検査報告、デバイスのデータ、写真、遺伝子ファイルを1つの記録にまとめ、認識した名称と単位を[共通の言語](/ja/concepts/indicators)に変換して、記録を時間をまたいで比較できるようにします。質問すると、元の出典を示したうえで答えます。十分なデータを、十分長く標準化すれば、ひとつのからだについての完全で連続した記録、あなたの Mirobody が得られます。オープンソース版は、この一連の処理を自分のインフラ上で、[Apache 2.0 ライセンス](https://github.com/thetahealth/mirobody)のもとで行います。開発元は Theta Health で、Theta を支える健康データエンジンでもあります。医療コードになじみがなければ、[医療コードのやさしい解説](/ja/concepts/standards)で LOINC・UCUM・ICPC-3 を紹介しています。
 
 Mirobody は診断や処方を行わず、回答は医学的な助言ではありません。
 
@@ -37,8 +37,8 @@ Mirobody は診断や処方を行わず、回答は医学的な助言ではあ�
 ## はじめ方
 
 <CardGroup cols={2}>
-  <Card title="Docker で実行する" icon="docker" href="/ja/self-host">
-    `./deploy.sh` で Web アプリとデモデータを起動し、クラウドかローカルのモデルを選びます。記録は自分の Postgres データベースに残ります。
+  <Card title="Docker と API キー1つ" icon="docker" href="/ja/self-host">
+    多くの人はここから始めます。`./deploy.sh` を実行し、セットアップページでモデルのキーを1つ貼り付けて、デモの記録に質問します。記録は自分の Postgres データベースに残ります。
   </Card>
   <Card title="ウォークスルーを試す" icon="play" href="/ja/walkthrough">
     アップロード、標準化、複数の報告をまたいだ質問、家族との共有、日記の記録まで。
@@ -57,8 +57,27 @@ Mirobody は診断や処方を行わず、回答は医学的な助言ではあ�
   </Card>
 </CardGroup>
 
-## インストールせずに使う
+## Mirobody と Theta {#mirobody-and-theta}
 
-[Theta Web](https://dr.thetahealth.ai/?utm_source=mirobody&utm_medium=docs&utm_campaign=mirobody-to-theta&utm_content=docs_home) や Theta のモバイルアプリで Mirobody を試すと、何もデプロイせずに自分の記録を残せます。合成データの[ライブデモ](https://chat.mirobody.ai/demo?ref=mirobody-docs&lang=ja)は、アカウントなしで試せます。
+Mirobody はオープンソースであり、Theta Health が Web とモバイルで提供する個人向け健康アプリ [Theta](https://www.thetahealth.ai/) の健康データエンジンでもあります。どちらも1人に1つ、標準化され出典をたどれる記録を持ちます。違うのは、誰が動かすかと、どの指標体系が付いてくるかです：
+
+| | Mirobody オープンソース版 | Theta | 組織向けの Theta |
+| --- | --- | --- | --- |
+| 何か | エンジンと、自分で動かす Web アプリ | Web と Theta モバイルアプリの中にある、あなたの Mirobody | 自組織のインフラで動かす Theta、または API で提供する標準化 |
+| 誰が動かすか | あなた自身（自分のマシンやサーバー） | Theta Health | あなたの組織（自前のクラウドやデータセンター）。API は Theta Health が運用 |
+| 指標と標準化 | 公開元がリリースしたままの LOINC・UCUM・ICPC-3 と、コミュニティがレビューを経て1行ずつ加えた報告の書き方 | Theta Health が自社で構築した指標体系：600,000 以上の生の指標名を 1,000 以上の標準指標に対応付け、それぞれに単位・基準範囲・換算規則を持たせています。身体年齢や骨折リスクなどの高度な指標もあります | Theta と同じ自社構築の指標体系 |
+| 費用 | 無料（Apache 2.0） | 無料で開始、有料の Pro プラン | 契約による |
+| 始め方 | [Docker と API キー1つ](/ja/self-host) | [Theta Web](https://dr.thetahealth.ai/?utm_source=mirobody&utm_medium=docs&utm_campaign=mirobody-to-theta&utm_content=docs_home) · [Theta アプリ](https://thetaai.onelink.me/RvwS?pid=mirobody&c=mirobody-to-theta&af_channel=docs&af_sub1=docs_home) | [support@thetahealth.ai](mailto:support@thetahealth.ai?subject=Theta%20for%20organizations) |
+
+Theta のアプリと Web は、社内のクローズドソースの Mirobody 機能によって、オープンソース版を超える高度な指標と、より広い標準化を提供しています。インストールする前にオープンソース版を見てみたい場合は、合成データの[ライブデモ](https://chat.mirobody.ai/demo?ref=mirobody-docs&lang=ja)をアカウントなしで試せます。
+
+### 組織向け
+
+多くの人の健康データを扱うクリニック、健診センター、保険会社、健康アプリは、次の2つの形で Theta Health と連携できます：
+
+- **Theta のプライベートデプロイ。** プラットフォーム全体を自組織のクラウドやデータセンターで動かし、記録は自分たちが管理するインフラに保存されます。自社構築の指標体系が付属します。
+- **標準化 API。** 手元のシステムにある指標名・値・単位を、どの検査機関・デバイス・言語のものでも送ると、Theta と同じ指標体系に沿った標準指標として、単位をそろえて返します。
+
+ご相談は [support@thetahealth.ai](mailto:support@thetahealth.ai?subject=Theta%20for%20organizations) までメールでどうぞ。オープンソース版は、組織を含めて誰でも無料で使えます。
 
 ソースコード、リリース、サポートは [GitHub](https://github.com/thetahealth/mirobody) にあります。

@@ -1,7 +1,7 @@
 ---
 title: "Mirobody"
 sidebarTitle: "概览"
-description: "你的健康数字分身。同一套标准，汇聚每一个来源，映出完整的你：化验单、穿戴设备和基因文件汇成一份记录，可以用一个模型 Key 或本地模型自部署。"
+description: "你的健康数字分身。同一套标准，汇聚每一个来源，映出完整的你：化验单、穿戴设备和基因文件汇成一份记录，可以用 Docker 加一个模型 API Key 自部署，也可以完全使用本地模型。"
 keywords: ["健康数据", "LOINC", "UCUM", "自部署", "本地模型", "llama.cpp", "开源"]
 ---
 
@@ -10,7 +10,7 @@ import NameOrigin from "/snippets/zh/name-origin.mdx";
 <div className="mb-hero not-prose mt-2 mb-10">
   <p className="text-sm font-semibold tracking-wide text-primary dark:text-primary-light">开源 · 自部署 · Apache 2.0</p>
   <p className="mb-headline mt-3 text-gray-900 dark:text-white">你的健康数字分身。</p>
-  <p className="mt-4 text-lg text-gray-600 dark:text-gray-400">同一套标准，汇聚每一个来源，映出完整的你——让长期记录成为理解健康走向的依据。开源版通过 Docker 部署，可选择云端模型，也可完全在本机运行。</p>
+  <p className="mt-4 text-lg text-gray-600 dark:text-gray-400">同一套标准，汇聚每一个来源，映出完整的你——让长期记录成为理解健康走向的依据。开源版通过 Docker 部署，填一个模型 API Key 即可使用，也可以让所有模型都留在本机。</p>
   <div className="mt-6 flex flex-wrap gap-3">
     <a className="mb-button mb-button-primary" href="/zh/self-host">Docker 启动 →</a>
     <a className="mb-button mb-button-secondary" href="https://github.com/thetahealth/mirobody">GitHub</a>
@@ -23,7 +23,7 @@ import NameOrigin from "/snippets/zh/name-origin.mdx";
 
 ## 什么是 Mirobody？
 
-Mirobody 将报告、设备数据、照片和基因文件汇成一份记录，统一能够识别的[名称与单位](/zh/concepts/indicators)，让记录可以跨时间比较，再由 agent 根据记录回答问题，并提供原始来源。把足够多的数据标准化足够久，就得到一份关于同一个人体的、完整而连续的记述：你的 Mirobody。开源版在你自己的环境中完成这一切，采用 [Apache 2.0 许可](https://github.com/thetahealth/mirobody)。项目由 Theta Health 开发，也是 Theta 背后的健康数据引擎。
+Mirobody 将报告、设备数据、照片和基因文件汇成一份记录，统一能够识别的[名称与单位](/zh/concepts/indicators)，让记录可以跨时间比较，再由 agent 根据记录回答问题，并提供原始来源。把足够多的数据标准化足够久，就得到一份关于同一个人体的、完整而连续的记述：你的 Mirobody。开源版在你自己的环境中完成这一切，采用 [Apache 2.0 许可](https://github.com/thetahealth/mirobody)。项目由 Theta Health 开发，也是 Theta 背后的健康数据引擎。第一次接触医学编码？[医学编码简明介绍](/zh/concepts/standards)讲解了 LOINC、UCUM 和 ICPC-3。
 
 Mirobody 不做诊断、不开处方，回答不构成医疗建议。
 
@@ -37,8 +37,8 @@ Mirobody 不做诊断、不开处方，回答不构成医疗建议。
 ## 开始使用
 
 <CardGroup cols={2}>
-  <Card title="用 Docker 运行" icon="docker" href="/zh/self-host">
-    运行 `./deploy.sh` 启动 Web 应用和演示数据，再选择云端或本地模型。健康记录保存在你自己的 Postgres 数据库中。
+  <Card title="Docker 加一个 API Key" icon="docker" href="/zh/self-host">
+    大多数人从这里开始：运行 `./deploy.sh`，在设置页填一个模型 Key，然后对演示数据提问。健康记录保存在你自己的 Postgres 数据库中。
   </Card>
   <Card title="体验完整流程" icon="play" href="/zh/walkthrough">
     上传、标准化、跨报告提问、与家人共享、记健康日记。
@@ -57,8 +57,27 @@ Mirobody 不做诊断、不开处方，回答不构成医疗建议。
   </Card>
 </CardGroup>
 
-## 不部署，直接使用
+## Mirobody 与 Theta {#mirobody-and-theta}
 
-中国大陆：打开微信，在小程序中搜索「Mirobody」。其他地区：在 [Theta Web](https://dr.thetahealth.ai/?utm_source=mirobody&utm_medium=docs&utm_campaign=mirobody-to-theta&utm_content=docs_home&lang=zh-cn) 体验 Mirobody，也可以用 Theta 移动 App。想先看看效果，[在线演示](https://chat.mirobody.cn/demo?ref=mirobody-docs&lang=zh-cn)用合成记录回答问题，不需要注册。
+Mirobody 是开源项目，也是 [Theta](https://www.thetahealth.ai/) 背后的健康数据引擎。Theta 是 Theta Health 推出的个人健康应用，有网页版和移动 App。两者都为每个人保存一份标准化、可追溯的记录；区别在于由谁来运行，以及附带哪一套指标体系：
+
+| | Mirobody 开源版 | Theta | Theta 机构版 |
+| --- | --- | --- | --- |
+| 是什么 | 引擎和一个自己运行的网页应用 | 你的 Mirobody，在网页和 Theta 移动 App 里 | 部署在你自己基础设施上的 Theta，或以 API 提供的标准化能力 |
+| 谁来运行 | 你自己，在自己的电脑或服务器上 | Theta Health | 你的机构，在自己的云或机房里；API 由 Theta Health 运行 |
+| 指标与标准化 | LOINC、UCUM、ICPC-3 的官方发布版本，加上社区逐行审核补充的报告写法 | Theta Health 自建的指标体系：600,000+ 个原始指标名称，映射到 1,000+ 项标准指标，每项都带单位、参考范围和换算规则；另有身体年龄、骨折风险等高阶指标 | 与 Theta 相同的自建指标体系 |
+| 费用 | 免费，Apache 2.0 | 免费起步；付费 Pro 方案 | 按合作协议 |
+| 从这里开始 | [Docker 加一个 API Key](/zh/self-host) | [Theta Web](https://dr.thetahealth.ai/?utm_source=mirobody&utm_medium=docs&utm_campaign=mirobody-to-theta&utm_content=docs_home&lang=zh-cn) · [Theta App](https://thetaai.onelink.me/RvwS?pid=mirobody&c=mirobody-to-theta&af_channel=docs&af_sub1=docs_home) | [support@thetahealth.ai](mailto:support@thetahealth.ai?subject=Theta%20for%20organizations) |
+
+Theta 的 App 与 Web 通过内部闭源 Mirobody 能力，提供开源版之外的高阶指标和更广的标准化覆盖。中国大陆用户可以在微信中搜索「Mirobody」小程序。想在安装前先看看开源版的效果，[在线演示](https://chat.mirobody.cn/demo?ref=mirobody-docs&lang=zh-cn)用合成记录回答问题，不需要注册。
+
+### 面向机构
+
+诊所、体检中心、保险公司和健康类应用，如果要为很多人保存健康数据，可以通过两种方式与 Theta Health 合作：
+
+- **Theta 私有化部署。** 整个平台运行在你自己的云或机房里，记录保存在你掌控的基础设施上；附带自建指标体系。
+- **标准化 API。** 把你的系统里已有的指标名称、数值和单位发过来，无论来自哪家化验室、哪种设备、哪种语言，都按 Theta 使用的同一套指标体系返回标准指标，每项统一一个单位。
+
+需求请发邮件到 [support@thetahealth.ai](mailto:support@thetahealth.ai?subject=Theta%20for%20organizations)。开源版对任何人免费，机构也一样。
 
 源码、版本发布和问题反馈见 [GitHub](https://github.com/thetahealth/mirobody)。
