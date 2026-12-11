@@ -59,17 +59,17 @@ Mirobody は診断や処方を行わず、回答は医学的な助言ではあ�
 
 ## Mirobody と Theta {#mirobody-and-theta}
 
-Mirobody はオープンソースであり、Theta Health が Web とモバイルで提供する個人向け健康アプリ [Theta](https://www.thetahealth.ai/) の健康データエンジンでもあります。どちらも1人に1つ、標準化され出典をたどれる記録を持ちます。違うのは、誰が動かすかと、どの指標体系が付いてくるかです：
+Mirobody はオープンソースであり、Theta Health が Web とモバイルで提供する個人向け健康アプリ [Theta](https://www.thetahealth.ai/) の健康データエンジンでもあります。どちらも1人に1つ、標準化され出典をたどれる記録を持ちます。違うのは誰が動かすかと、中核となる、測定値を対応づける標準です。同じエンジン、2つの標準：
 
 | | Mirobody オープンソース版 | Theta | 組織向けの Theta |
 | --- | --- | --- | --- |
 | 何か | エンジンと、自分で動かす Web アプリ | Web と Theta モバイルアプリの中にある、あなたの Mirobody | 自組織のインフラで動かす Theta、または API で提供する標準化 |
 | 誰が動かすか | あなた自身（自分のマシンやサーバー） | Theta Health | あなたの組織（自前のクラウドやデータセンター）。API は Theta Health が運用 |
-| 指標と標準化 | 公開元がリリースしたままの LOINC・UCUM・ICPC-3 と、コミュニティがレビューを経て1行ずつ加えた報告の書き方 | Theta Health が自社で構築した指標体系：600,000 以上の生の指標名を 1,000 以上の標準指標に対応付け、それぞれに単位・基準範囲・換算規則を持たせています。身体年齢や骨折リスクなどの高度な指標もあります | Theta と同じ自社構築の指標体系 |
+| 標準 | **公開標準。** 検査は LOINC、症状は ICPC-3、単位は UCUM（公開元がリリースしたまま）に、コミュニティがレビューを経て1行ずつ加えた報告の書き方を合わせます。オフラインでルールに沿って照合し、どのコードも誰でも確かめられます。 | **非公開の独自標準。** Theta Health が自社で構築した指標体系：医学チームが整備した 1,000 項目以上の標準指標で、実世界で集めた 600,000 以上の生の指標名をカバーし、それぞれに単位・基準範囲・換算規則を持たせています。モデルが照合し、医師のレビューとユーザーの確認を経ます。身体年齢や骨折リスクなどの高度な指標はこの体系の上に作られており、オープンソース版には含まれません。 | Theta と同じ非公開の独自標準 |
 | 費用 | 無料（Apache 2.0） | 無料で開始、有料の Pro プラン | 契約による |
 | 始め方 | [Docker と API キー1つ](/ja/self-host) | [Theta Web](https://dr.thetahealth.ai/?utm_source=mirobody&utm_medium=docs&utm_campaign=mirobody-to-theta&utm_content=docs_home) · [Theta アプリ](https://thetaai.onelink.me/RvwS?pid=mirobody&c=mirobody-to-theta&af_channel=docs&af_sub1=docs_home) | [support@thetahealth.ai](mailto:support@thetahealth.ai?subject=Theta%20for%20organizations) |
 
-Theta のアプリと Web は、社内のクローズドソースの Mirobody 機能によって、オープンソース版を超える高度な指標と、より広い標準化を提供しています。インストールする前にオープンソース版を見てみたい場合は、合成データの[ライブデモ](https://chat.mirobody.ai/demo?ref=mirobody-docs&lang=ja)をアカウントなしで試せます。
+インストールする前にオープンソース版を見てみたい場合は、合成データの[ライブデモ](https://chat.mirobody.ai/demo?ref=mirobody-docs&lang=ja)をアカウントなしで試せます。
 
 ### 組織向け
 

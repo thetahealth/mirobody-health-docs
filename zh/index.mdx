@@ -59,17 +59,17 @@ Mirobody 不做诊断、不开处方，回答不构成医疗建议。
 
 ## Mirobody 与 Theta {#mirobody-and-theta}
 
-Mirobody 是开源项目，也是 [Theta](https://www.thetahealth.ai/) 背后的健康数据引擎。Theta 是 Theta Health 推出的个人健康应用，有网页版和移动 App。两者都为每个人保存一份标准化、可追溯的记录；区别在于由谁来运行，以及附带哪一套指标体系：
+Mirobody 是开源项目，也是 [Theta](https://www.thetahealth.ai/) 背后的健康数据引擎。Theta 是 Theta Health 推出的个人健康应用，有网页版和移动 App。两者都为每个人保存一份标准化、可追溯的记录；区别在于由谁来运行，而核心区别在读数对到的标准。同一个引擎，两套标准：
 
 | | Mirobody 开源版 | Theta | Theta 机构版 |
 | --- | --- | --- | --- |
 | 是什么 | 引擎和一个自己运行的网页应用 | 你的 Mirobody，在网页和 Theta 移动 App 里 | 部署在你自己基础设施上的 Theta，或以 API 提供的标准化能力 |
 | 谁来运行 | 你自己，在自己的电脑或服务器上 | Theta Health | 你的机构，在自己的云或机房里；API 由 Theta Health 运行 |
-| 指标与标准化 | LOINC、UCUM、ICPC-3 的官方发布版本，加上社区逐行审核补充的报告写法 | Theta Health 自建的指标体系：600,000+ 个原始指标名称，映射到 1,000+ 项标准指标，每项都带单位、参考范围和换算规则；另有身体年龄、骨折风险等高阶指标 | 与 Theta 相同的自建指标体系 |
+| 标准 | **公开标准。** 化验用 LOINC，症状用 ICPC-3，单位用 UCUM，采用官方发布版本，加上社区逐行审核补充的报告写法。离线按规则匹配，每个代码人人可查。 | **闭源标准。** Theta Health 自建的指标体系：医学团队整理的 1,000+ 项标准指标，覆盖真实世界中收集到的 600,000+ 个原始指标名称，每项都带单位、参考范围和换算规则。由模型匹配，经医生审核、用户确认。身体年龄、骨折风险等高阶指标建立在这套体系之上，开源版不包含。 | 与 Theta 相同的闭源标准 |
 | 费用 | 免费，Apache 2.0 | 免费起步；付费 Pro 方案 | 按合作协议 |
 | 从这里开始 | [Docker 加一个 API Key](/zh/self-host) | [Theta Web](https://dr.thetahealth.ai/?utm_source=mirobody&utm_medium=docs&utm_campaign=mirobody-to-theta&utm_content=docs_home&lang=zh-cn) · [Theta App](https://thetaai.onelink.me/RvwS?pid=mirobody&c=mirobody-to-theta&af_channel=docs&af_sub1=docs_home) | [support@thetahealth.ai](mailto:support@thetahealth.ai?subject=Theta%20for%20organizations) |
 
-Theta 的 App 与 Web 通过内部闭源 Mirobody 能力，提供开源版之外的高阶指标和更广的标准化覆盖。中国大陆用户可以在微信中搜索「Mirobody」小程序。想在安装前先看看开源版的效果，[在线演示](https://chat.mirobody.cn/demo?ref=mirobody-docs&lang=zh-cn)用合成记录回答问题，不需要注册。
+中国大陆用户可以在微信中搜索「Mirobody」小程序。想在安装前先看看开源版的效果，[在线演示](https://chat.mirobody.cn/demo?ref=mirobody-docs&lang=zh-cn)用合成记录回答问题，不需要注册。
 
 ### 面向机构
 
