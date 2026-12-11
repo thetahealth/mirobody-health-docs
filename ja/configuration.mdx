@@ -50,7 +50,7 @@ docker compose up -d
 ```bash
 LOCAL_BASE_URL=http://host.docker.internal:8080/v1        # アプリは Docker、llama-server はホスト側
 LOCAL_OCR_BASE_URL=http://host.docker.internal:8080/v1    # Compose profile を使うときはどちらも http://llama:8080/v1
-LOCAL_MODEL=minicpm5-2b                                   # 回答モデル：minicpm5-2b（Small、既定）または qwen3.8-27b（Large）
+LOCAL_MODEL=minicpm5-2b                                   # 回答モデル：minicpm5-2b（Small、既定）、minicpm5-15b-a2.5b（Medium）または qwen4-35b-a3b（Large）
 LOCAL_OCR_MODEL=glm-ocr                                   # 文書読み取りモデル
 COMPOSE_PROFILES=local-cpu                                # CPU で llama.cpp をスタックと一緒に動かす。NVIDIA GPU では `local`
 ```
