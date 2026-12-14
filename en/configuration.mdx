@@ -50,7 +50,7 @@ With no key, the `local`, `local-utils` and `local-ocr` entries serve every surf
 ```bash
 LOCAL_BASE_URL=http://host.docker.internal:8080/v1        # the app in Docker, llama-server on the host
 LOCAL_OCR_BASE_URL=http://host.docker.internal:8080/v1    # with a Compose profile: http://llama:8080/v1 for both
-LOCAL_MODEL=minicpm5-2b                                   # the answering model: minicpm5-2b (Small, the default) or qwen3.8-27b (Large)
+LOCAL_MODEL=minicpm5-2b                                   # the answering model: minicpm5-2b (Small, the default), minicpm5-15b-a2.5b (Medium) or qwen4-35b-a3b (Large)
 LOCAL_OCR_MODEL=glm-ocr                                   # the document reader
 COMPOSE_PROFILES=local-cpu                                # llama.cpp beside the stack on the CPU; `local` on an NVIDIA GPU
 ```
