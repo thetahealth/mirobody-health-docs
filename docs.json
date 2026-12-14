@@ -74,6 +74,7 @@
             "group": "② Standardize",
             "icon": "wand-magic-sparkles",
             "pages": [
+              "en/concepts/standards",
               "en/concepts/indicators",
               "en/concepts/device-crosswalk",
               "en/concepts/genetics"
@@ -157,6 +158,7 @@
             "group": "② 标准化",
             "icon": "wand-magic-sparkles",
             "pages": [
+              "zh/concepts/standards",
               "zh/concepts/indicators",
               "zh/concepts/device-crosswalk",
               "zh/concepts/genetics"
@@ -240,6 +242,7 @@
             "group": "② 標準化",
             "icon": "wand-magic-sparkles",
             "pages": [
+              "ja/concepts/standards",
               "ja/concepts/indicators",
               "ja/concepts/device-crosswalk",
               "ja/concepts/genetics"

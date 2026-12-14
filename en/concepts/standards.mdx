@@ -1,0 +1,66 @@
+---
+title: "Medical Codes in Plain Words"
+sidebarTitle: "Medical Codes"
+description: "Why one lab test has many names, and the shared codes that join them: what LOINC, UCUM and ICPC-3 cover, who maintains them, and how Mirobody uses each one."
+keywords: ["LOINC", "UCUM", "ICPC-3", "lab test codes", "compare lab results", "different units", "health data standards"]
+---
+
+import { OssLink } from "/snippets/oss-facts.jsx";
+
+A checkup in 2019 prints *Hemoglobin 13.5 g/dL*. A report from another hospital in 2024 prints *血红蛋白 135 g/L*. Side by side they look like two different tests and a tenfold jump. They are the same test with the same value.
+
+Medicine has had shared codes for this problem for decades, and most people never meet them. Hospitals and laboratories use them to exchange results; Mirobody uses them to turn scattered reports into one record you can compare over time. This page explains the three it relies on.
+
+## Three standards at a glance {#at-a-glance}
+
+| Standard | What it gives a code to | Example | Maintained by |
+| --- | --- | --- | --- |
+| [LOINC](https://loinc.org/) | Every lab test and clinical measurement | `718-7` is haemoglobin in blood, whatever the report calls it | [Regenstrief Institute](https://www.regenstrief.org/); free to use |
+| [UCUM](https://ucum.org/) | Units of measure, and the arithmetic between them | `g/dL` and `g/L` differ by a factor of ten, exactly | Regenstrief Institute and the UCUM Organization |
+| [ICPC-3](https://icpc-3.info/) | Symptoms, complaints and diagnoses in everyday care | `NS01` is headache; `KD73` is hypertension | WONCA, the World Organization of Family Doctors |
+
+None of the three is invented here. Mirobody ships each one in its published form, with its licence, in <OssLink path="LICENSE-3RD-PARTY" />.
+
+## LOINC: one code per test {#loinc}
+
+A LOINC code names a measurement by what is measured, in what, and how it is reported, not by how a lab spells it. `Hemoglobin`, `HGB`, `Hb`, `血红蛋白` and `ヘモグロビン` are five spellings of one test, and all of them resolve to `718-7`, *Hemoglobin [Mass/volume] in Blood*.
+
+The kind of quantity is part of the code. Total cholesterol reported in `mg/dL` is `2093-3`, a mass concentration; reported in `mmol/L` it is `14647-2`, a molar one. Mirobody lets the printed unit pick between them, then files both into one series so a chart can still draw one line.
+
+Mirobody bundles LOINC 2.83 and looks names up offline, in LOINC's own 21 languages and in spellings the project adds one reviewed row at a time. [Standardization](/en/concepts/indicators) walks one reading through every step.
+
+## UCUM: one way to write a unit {#ucum}
+
+`mg/dL`, `mg/dl` and `MG/DL` are one unit; so are `10^9/L` and `10*9/L`. UCUM gives each unit a single written form and defines how units convert, so the conversion is arithmetic rather than judgement: `13.5 g/dL` is `135 g/L`.
+
+Some units cannot convert by arithmetic alone. Moving between `mg/dL` and `mmol/L` needs the molecule's weight, so Mirobody converts only when it knows that weight, and otherwise keeps the reading in its own unit instead of guessing. Readings from watches and rings get one unit per measurement through the [device crosswalk](/en/concepts/device-crosswalk).
+
+## ICPC-3: codes for how you feel {#icpc-3}
+
+Not everything in a health record is a number. ICPC-3, the International Classification of Primary Care, codes the reasons people see a doctor: a symptom, a complaint, a diagnosis. A journal entry `headache since last night` records `NS01`, headache; `high blood pressure` resolves to `KD73`, hypertension. Complaints and diagnoses are looked up in separate indexes, so a symptom never becomes a diagnosis by accident, and "no fever" is never recorded as a fever.
+
+ICPC-3's licence allows its terms to be shared unchanged but not translated, so a coded complaint shows WONCA's English name in every language. Mirobody reads English, Chinese, Japanese and Russian spellings and maps them to those codes.
+
+## What shared codes give you {#what-they-give-you}
+
+- **Reports from different labs line up.** One code per test means one trend, whatever each lab printed and in whatever language.
+- **A change of unit is not a jump.** Values convert by the standard's own factors, never by a model's guess.
+- **Your agent asks by code, not by spelling.** "HbA1c" and "糖化血红蛋白" are one question with one answer, because both resolve to `4548-4`.
+- **Your record stays readable elsewhere.** Hospital and research systems that use these codes read the same rows, and genotypes export as [HL7 FHIR](https://hl7.org/fhir/).
+
+## Names without a code {#names-without-a-code}
+
+A name the vocabulary cannot place stays unresolved, with the reason stored beside it. `血脂` (blood lipids) names a group of tests, not one, so it gets no code rather than the nearest guess. The reading is kept as printed and can still be read back.
+
+When the resolver misses a real test name, run `mirobody resolve "<name>"` and [report the term](https://github.com/thetahealth/mirobody/issues/new?template=wrong-term.yml): that is how the vocabulary grows into new languages.
+
+## Next steps {#next-steps}
+
+<CardGroup cols={2}>
+  <Card title="Standardization, step by step" icon="list-check" href="/en/concepts/indicators">
+    How one printed reading becomes a coded, comparable row, or stays uncoded with its reason.
+  </Card>
+  <Card title="Try it in one command" icon="terminal" href="/en/quickstart">
+    Resolve names in any language from your terminal, with no model or API key.
+  </Card>
+</CardGroup>
